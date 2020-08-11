@@ -1,0 +1,59 @@
+# Information for Skin artists
+
+When trying to apply numbers to a skin, NumberManager looks for two new files in the skin folder (for example, Skins/loco_steam_H/MySkin):
+* num.png - This texture will be the source of the fonts you define. The width and height must be powers of 2, but the texture needn't be square
+* numbering.xml - Where you will define your fonts and the locations where numbers will be applied to your skin.
+
+## Font Texture
+Your num.png file should have a transparent background, and you can make the numbers any color. The numbers can be located anywhere in the file, and we will be indicating their locations in the XML config. Here is an example num.png:
+
+![num.png](https://i.imgur.com/7gzrruP.png)
+
+## XML Configuration
+Now for the fun part, the XML config. The file will always contain a single NumberConfig root node, and the available children and attributes are shown below. The X and Y coordinates are zero-based and start from the top-left corner to match the convention of image editors.
+
+* \<NumberConfig>
+    * Attributes:
+        * TargetTexture="\<string>" - The name (without extension) of the diffuse texture the numbers will be applied to
+        * MinNumber="\<int>" - The minimum number for random numbering
+        * MaxNumber="\<int>" - The maximum for random numbering
+    * \<Fonts> (array of NumberFont elements)
+        * \<NumberFont>
+            * Attributes:
+                * Height="\<int>" - Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
+                * Orientation="Horizontal|Vertical" - whether the font runs left/right or up/down, default is Horizontal
+                * CharX="\<string>" - comma-delineated list of the X coordinate of the bottom left of each digit in the font (should have 10 elements)
+                * CharY="\<string>" - list of Y coordinates of the bottom left of each digit
+                * CharWidth="\<string>" - list of the widths of each digit (if orientation is vertical, this is the y dimension)
+    * \<AttachPoints> (array of NumAttachPoint elements)
+        * \<NumAttachPoint>
+            * Attributes:
+                * FontIdx="\<int>" - zero-based index corresponding to a font defined above
+                * X="\<int>" - X coordinate in pixels of the middle of where the number should appear on the target texture
+                * Y="\<int>" - Y coordinate where the number should appear
+
+## Example Config File
+Here's an example configuration file on the house. It corresponds to the font texture shown above and targets the steam engine texture, SH_exterior_d.png
+
+```xml
+<NumberConfig TargetTexture="SH_exterior_d" MinNumber="1000" MaxNumber="9999">
+  <Fonts>
+    <NumberFont Height="44"
+                CharX=    "  0, 32, 55, 88,120,  0, 32, 64, 94,126"
+                CharY=    " 45, 45, 45, 45, 45, 97, 97, 97, 97, 97"
+                CharWidth=" 32, 23, 33, 32, 31, 32, 32, 30, 32, 32"/>
+    <!--                     0,  1,  2,  3,  4,  5,  6,  7,  8,  9 -->
+    <NumberFont Height="23" Orientation="Vertical"
+                CharX=    "160,160,160,160,160,190,190,190,190,190"
+                CharY=    " 80, 64, 53, 36, 20, 80, 64, 48, 33, 17"
+                CharWidth=" 16, 11, 17, 16, 15, 16, 16, 15, 16, 16"/>
+    <!--                     0,  1,  2,  3,  4,  5,  6,  7,  8,  9 -->
+  </Fonts>
+
+  <AttachPoints>
+    <NumAttachPoint FontIdx="0" X="1259" Y="2654"/>
+    <NumAttachPoint FontIdx="0" X="170" Y="2654"/>
+    <NumAttachPoint FontIdx="1" X="1379" Y="994"/>
+  </AttachPoints>
+</NumberConfig>
+```
