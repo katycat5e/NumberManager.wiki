@@ -12,25 +12,28 @@ Your num.png file should have a transparent background, and you can make the num
 ## XML Configuration
 Now for the fun part, the XML config. The file will always contain a single NumberConfig root node, and the available children and attributes are shown below. The X and Y coordinates are zero-based and start from the top-left corner to match the convention of image editors.
 
-* \<NumberConfig>
+* \<**NumberConfig**>
     * Attributes:
-        * TargetTexture="\<string>" - The name (without extension) of the diffuse texture the numbers will be applied to
-        * MinNumber="\<int>" - The minimum number for random numbering
-        * MaxNumber="\<int>" - The maximum for random numbering
-    * \<Fonts> (array of NumberFont elements)
-        * \<NumberFont>
+        * **TargetTexture**="\<string>" - The name (without extension) of the diffuse texture the numbers will be applied to
+        * **MinNumber**="\<int>" - The minimum number for random numbering
+        * **MaxNumber**="\<int>" - The maximum for random numbering
+    * \<**Fonts**> (array of NumberFont elements)
+        * \<**NumberFont**>
             * Attributes:
-                * Height="\<int>" - Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
-                * Orientation="Horizontal|Vertical" - whether the font runs left/right or up/down, default is Horizontal
-                * CharX="\<string>" - comma-delineated list of the X coordinate of the bottom left of each digit in the font (should have 10 elements)
-                * CharY="\<string>" - list of Y coordinates of the bottom left of each digit
-                * CharWidth="\<string>" - list of the widths of each digit (if orientation is vertical, this is the y dimension)
-    * \<AttachPoints> (array of NumAttachPoint elements)
-        * \<NumAttachPoint>
+                * **Height**="\<int>" - Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
+                * **Orientation**="Horizontal|Vertical" - whether the font runs left/right or up/down, default is Horizontal
+                * **Emission**="\<string>" - comma-separated list of float (0.0-1.0) RGB values (should have 3 elements, or can be omitted for no emissivity)
+                * **Specular**="\<string>" - list of float (0.0-1.0) RGBA values; R is metallic and A is roughness (should have 4 elements, or can be omitted to use skin's specular map values)
+                * **Kerning**="\<int>" - additional width (in pixels) to add between digits (optional)
+                * **CharX**="\<string>" - comma-separated list of the X coordinate of the bottom left of each digit in the font (should have 10 elements)
+                * **CharY**="\<string>" - list of Y coordinates of the bottom left of each digit
+                * **CharWidth**="\<string>" - list of the widths of each digit (if orientation is vertical, this is the y dimension)
+    * \<**AttachPoints**> (array of NumAttachPoint elements)
+        * \<**NumAttachPoint**>
             * Attributes:
-                * FontIdx="\<int>" - zero-based index corresponding to a font defined above
-                * X="\<int>" - X coordinate in pixels of the middle of where the number should appear on the target texture
-                * Y="\<int>" - Y coordinate where the number should appear
+                * **FontIdx**="\<int>" - zero-based index corresponding to a font defined above
+                * **X**="\<int>" - X coordinate in pixels of the middle of where the number should appear on the target texture
+                * **Y**="\<int>" - Y coordinate where the number should appear
 
 ## Example Config File
 Here's an example configuration file on the house. It corresponds to the font texture shown above and targets the steam engine texture, SH_exterior_d.png
@@ -38,6 +41,7 @@ Here's an example configuration file on the house. It corresponds to the font te
 ```xml
 <NumberConfig TargetTexture="SH_exterior_d" MinNumber="1000" MaxNumber="9999">
   <Fonts>
+    
     <NumberFont Height="44"
                 CharX=    "  0, 32, 55, 88,120,  0, 32, 64, 94,126"
                 CharY=    " 45, 45, 45, 45, 45, 97, 97, 97, 97, 97"
@@ -54,6 +58,35 @@ Here's an example configuration file on the house. It corresponds to the font te
     <NumAttachPoint FontIdx="0" X="1259" Y="2654"/>
     <NumAttachPoint FontIdx="0" X="170" Y="2654"/>
     <NumAttachPoint FontIdx="1" X="1379" Y="994"/>
+  </AttachPoints>
+</NumberConfig>
+```
+
+Here is a config for the DE6 demonstrating the emission attribute for the number boards:
+
+```xml
+<NumberConfig TargetTexture="LocoDiesel_exterior_d" BlendMode="Colorize" MinNumber="10" MaxNumber="99">
+  <Fonts>
+    <!-- Cab side numbers -->
+    <NumberFont Height="36"
+                CharX=    "  0, 37, 57, 94,131,  0, 37, 75,112,151"
+                CharY=    " 36, 36, 36, 36, 36, 75, 75, 75, 75, 75"
+                CharWidth=" 37, 20, 37, 37, 38, 37, 38, 37, 39, 39"/>
+                <!--         0,  1,  2,  3,  4,  5,  6,  7,  8,  9-->
+
+    <!-- Number boards -->
+    <NumberFont Height="15" Orientation="Vertical" Emission="1,1,0.9"
+                CharX=    "200,200,200,200,200,200,200,200,200,200"
+                CharY=    "110, 99, 88, 77, 66, 55, 44, 33, 22, 11"
+                CharWidth=" 11, 11, 11, 11, 11, 11, 11, 11, 11, 11"/>
+                <!--         0,  1,  2,  3,  4,  5,  6,  7,  8,  9-->
+  </Fonts>
+
+  <AttachPoints>
+    <NumAttachPoint FontIdx="0" X="1166" Y="865"/>
+    <NumAttachPoint FontIdx="0" X="1432" Y="865"/>
+    <NumAttachPoint FontIdx="1" X="1359" Y="1108"/>
+    <NumAttachPoint FontIdx="1" X="992" Y="569"/>
   </AttachPoints>
 </NumberConfig>
 ```
