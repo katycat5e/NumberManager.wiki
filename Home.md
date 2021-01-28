@@ -17,6 +17,7 @@ Now for the fun part, the XML config. The file will always contain a single Numb
         * **TargetTexture**="\<string>" - The name (without extension) of the diffuse texture the numbers will be applied to
         * **MinNumber**="\<int>" - The minimum number for random numbering
         * **MaxNumber**="\<int>" - The maximum for random numbering
+        * **ForceRandom**="true|false" - (optional, default false) override the "use car ID" setting for this skin and use random numbers
     * \<**Fonts**> (array of NumberFont elements)
         * \<**NumberFont**>
             * Attributes:
