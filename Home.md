@@ -18,6 +18,7 @@ Now for the fun part, the XML config. The file will always contain a single Numb
         * **MinNumber**="\<int>" - The minimum number for random numbering
         * **MaxNumber**="\<int>" - The maximum for random numbering
         * **ForceRandom**="true|false" - (optional, default false) override the "use car ID" setting for this skin and use random numbers
+        * **Offset**="\<int>" - The number to add to the car ID when generating numbers in "use car ID" mode
     * \<**Fonts**> (array of NumberFont elements)
         * \<**NumberFont**>
             * Attributes:
