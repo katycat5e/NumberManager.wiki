@@ -23,7 +23,8 @@ Now for the fun part, the XML config. The file will always contain a single Numb
         * \<**NumberFont**>
             * Attributes:
                 * **Height**="\<int>" - Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
-                * **Orientation**="Horizontal|Vertical" - whether the font runs left/right or up/down, default is Horizontal
+                * **Orientation**="Horizontal|Vertical" - whether the font runs left->right or bottom->top, default is Horizontal
+                * **ReverseDigits**="true|false" - whether to reverse the order of the digits in numbers (used to change the orientation to right->left or top->bottom)
                 * **Emission**="\<string>" - comma-separated list of float (0.0-1.0) RGB values (should have 3 elements, or can be omitted for no emissivity)
                 * **Specular**="\<string>" - list of float (0.0-1.0) RGBA values; R is metallic and A is roughness (should have 4 elements, or can be omitted to use skin's specular map values)
                 * **Kerning**="\<int>" - additional width (in pixels) to add between digits (optional)
