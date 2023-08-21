@@ -1,5 +1,13 @@
 # Information for Skin artists
+## Using the editor package
+1) Create a new project in Unity Editor version 2019.4.40 (you'll need to get it from the Unity download archive)
+2) Download and unzip the editor package. In your unity project, right click Assets in the project window and select Import > Custom Package
+3) In the new Number Manager menu, click Create New Workspace. Select your skin textures and workspace name.
+4) It will create a new scene and select the preview square. Scroll to the Number Config Editor script in the Inspector.
+5) You need to add at least one font and at least one attach point. Click the Source Font button to bring up a list of system fonts to choose from. Make sure to change the font colors, they might start out as fully transparent. The default Format for fonts is "{0:D1}" which is simply the number itself, see also https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings for more help (argument 0 is the car's number).
+6) When done, click Export Config and choose the destination (skin folder) for your generated files.
 
+## Config Details
 When trying to apply numbers to a skin, NumberManager looks for two new files in the skin folder (for example, Skins/loco_steam_H/MySkin):
 * num.png - This texture will be the source of the fonts you define. The width and height must be powers of 2, but the texture needn't be square
 * numbering.xml - Where you will define your fonts and the locations where numbers will be applied to your skin.
