@@ -23,6 +23,8 @@ Now for the fun part, the XML config. The file will always contain a single Numb
 * \<**NumberConfig**>
     * Attributes:
         * **TargetTexture**="\<string>" - The name (without extension) of the diffuse texture the numbers will be applied to
+        * **BlendMode**="Normal|Add|Subtract|Multiply|Divide|Colorize" - (optional, default Normal) Overlay mode for the number shader, recommend Normal or Colorize
+        * **ColorizeWhiteLevel**="\<float>" - (only needed for Colorize blending) The highest brightness value of the target texture under the numbers, needed to properly blend base texture with font color
         * **MinNumber**="\<int>" - The minimum number for random numbering
         * **MaxNumber**="\<int>" - The maximum for random numbering
         * **ForceRandom**="true|false" - (optional, default false) override the "use car ID" setting for this skin and use random numbers
@@ -30,15 +32,17 @@ Now for the fun part, the XML config. The file will always contain a single Numb
     * \<**Fonts**> (array of NumberFont elements)
         * \<**NumberFont**>
             * Attributes:
-                * **Height**="\<int>" - Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
+                * **Height**="\<int>" - (ignored if CharHeight is set) Height of this font's digits in pixels (relative to the digits, so if orientation is vertical, this is the x dimension)
                 * **Orientation**="Horizontal|Vertical" - whether the font runs left->right or bottom->top, default is Horizontal
                 * **ReverseDigits**="true|false" - whether to reverse the order of the digits in numbers (used to change the orientation to right->left or top->bottom)
                 * **Emission**="\<string>" - comma-separated list of float (0.0-1.0) RGB values (should have 3 elements, or can be omitted for no emissivity)
                 * **Specular**="\<string>" - list of float (0.0-1.0) RGBA values; R is metallic and A is roughness (should have 4 elements, or can be omitted to use skin's specular map values)
                 * **Kerning**="\<int>" - additional width (in pixels) to add between digits (optional)
+                * **Format**="\<string>" - (optional, default {0:D1}) [Format string](https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings) to apply to the number before sending to shader (Arg 0 is the number)
                 * **CharX**="\<string>" - comma-separated list of the X coordinate of the bottom left of each digit in the font (should have 10 elements)
                 * **CharY**="\<string>" - list of Y coordinates of the bottom left of each digit
                 * **CharWidth**="\<string>" - list of the widths of each digit (if orientation is vertical, this is the y dimension)
+                * **CharHeight**="\<string>" - (overrides Height) list of the heights of each digit (if orientation is vertical, this is the x dimension)
     * \<**AttachPoints**> (array of NumAttachPoint elements)
         * \<**NumAttachPoint**>
             * Attributes:
