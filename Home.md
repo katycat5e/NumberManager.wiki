@@ -1,6 +1,7 @@
 # Information for Skin artists
 ## Using the editor package
 1) Create a new project in Unity Editor version 2019.4.40 (you'll need to get it from the Unity download archive)
+2) Right click on Packages and select "View in Package Manager" - select Unity Registry and under the Advanced dropdown, enable Preview Packages. Find TextMeshPro from the list and update to 2.2.0-preview.3.
 2) Download and unzip the editor package. In your unity project, right click Assets in the project window and select Import > Custom Package
 3) In the new Number Manager menu, click Create New Workspace. Select your skin textures and workspace name.
 4) It will create a new scene and select the preview square. Scroll to the Number Config Editor script in the Inspector.
